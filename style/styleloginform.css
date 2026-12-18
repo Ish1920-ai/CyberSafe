@@ -90,15 +90,6 @@ body {
                 font-weight: bold;
                 color: aliceblue
             }
-            .eye {
-                position: absolute;
-                right: 25px;
-                top: 23.5%;
-                margin: 40px;
-                cursor: pointer;
-                border: none;
-                background: transparent;
-            }
             .btn {
                 display: block;
                 margin: 20px auto;
