@@ -2,7 +2,7 @@
 <html> 
     <head>
         <meta charset="utf-8">
-        <meta name="viewport">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Login form</title>
         <link rel="icon" type="image/jpeg" href="../pictures/girl.jpg">
         <link rel="stylesheet" href="style/styleloginform.css">
@@ -17,19 +17,21 @@
                 <h2>Welcome to Cyber<span>Safe</span>.</h2>
             </div>
             <div class="form">
-                <form action="index.html">  
-                    <label for="username" required>Username:</label><br>
-                    <input type="text" placeholder="Your name" required><br><br>
-                    <label for="pwd" required>Password:</label><br>
+                <form id="loginform" action="index.html">  
+                    <label for="email">Email:</label><br>
+                    <input type="text" id="email" placeholder="abc123@email.com" required>
+                    <span class = "error" id = "emailError"></span><br>
+                    <label for="pwd">Password:</label><br>
                     <input type="password" id="pwd" placeholder="............." required>
                     <button type="button" class="eye">
                         <i class="fa-regular fa-eye"></i>
-                    </button><br><br>
+                    </button>
+                    <span class="error" id="passwordError"></span><br><br>
                     <input type="checkbox" id="remember" name="remember" value="Remember me">
                     <label for="remember">Remember me</label><br><br><br>        
                     <button type="submit" class="btn">Submit</button><br><br><br>
                     <p>or Continue with</p>
-                    <nav>
+                    <nav id = "socialLogin">
                         <div class="icon">
                             <a href="https://www.facebook.com"><img src="facebook.png"></a>
                             <span class="tooltip">Facebook</span>
@@ -46,5 +48,6 @@
                 </form>
             </div>
         </main>
+        <script src="login.js"></script>
     </body>
 </html>            

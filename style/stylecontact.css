@@ -39,7 +39,7 @@ body:has(.theme input:checked) {
             font-weight: bold;
         }
         .contact-form {
-            border: 5px solid rgb(83, 36, 92);
+            
             border-radius: 40px;
             background-color: rgb(171, 200, 212);
         }
@@ -65,7 +65,7 @@ body:has(.theme input:checked) {
             font-weight: bold;
             color: rgb(63, 109, 129);
         }
-        .accordion summary {
+        .accordion-content {
             border-bottom: 5px solid rgb(38, 15, 43);
             color: rgb(30, 65, 28);
             font-weight: bold;
@@ -79,9 +79,6 @@ body {
     background-color: rgb(13, 13, 47);
     color: antiquewhite;
     min-height: 100vh;
-    line-height: 1.6;
-    display: flex;
-    flex-direction: column;
     .blur1 {
         position: absolute;
         width: 500px;
@@ -120,7 +117,7 @@ body {
     }
     a {
         color: rgb(185, 178, 169);
-        font-size: 25px;
+        font-size: 150%;
         text-decoration: none;
     }
     a:hover {
@@ -149,6 +146,7 @@ body {
             color: rgb(191, 192, 159);
             font-size: 20px;
             font-weight: bold;
+            cursor: pointer;
     }
     .contact-grid {
         display: grid;
@@ -156,11 +154,10 @@ body {
         flex: 1;
     }
     .contact-info {
-        margin: 30px auto;
-        padding: 30px;
+        margin: 70px auto;
+        padding: 100px;
     }
     .contact-info h2 {
-        text-align: center;
         font-size: 50px;
     }
     .contact-info p {
@@ -169,85 +166,90 @@ body {
         font-size: 30px;
     }
     .contact-form {
-        border: 1px solid snow;
-        border-radius: 50px;
-        margin: 30px auto;
-        padding: 30px;
-        width: 80%;
+        border: 20px rgb(205, 221, 205);
+        border-radius: 30px;
+        display: block;
+        align-items: center;
+        margin: 50px;
+        padding: 50px;
+        box-sizing: border-box;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 1);
+        justify-content: center;
+        transform: translateY(-3px);
+        background-color: rgba(29, 23, 54, 0.8);
+        width: 600px;
+        height: fit-content;
     }
     .contact-form h2 {
         text-align: center;
         font-size: 30px;
     }
     .contact-form label {
-        font-size: 25px;
-        font-weight: bold;
+        color: rgb(198, 199, 174);
+        font-size: 20px;
+        font-weight: bolder;  
     }
-    .contact-form input {
-        background-color: rgb(13, 13, 32);
-        border: none;
-        border-radius: 20px;
-        width: 90%;
-        height: 40px;
-        font-size: 18px;
-        color: antiquewhite;
-        padding: 20px;
-    }
+    .contact-form input,
     .contact-form textarea {
-        background-color: rgb(13, 13, 32);
-        border: none;
+        background-color: rgb(21, 19, 30);
+        padding: 10px;
+        border: none rgb(211, 207, 249);
         border-radius: 20px;
-        width: 90%;
-        height: 100px;
-        font-size: 18px;
-        color: antiquewhite;
-        padding: 20px;
+        box-sizing: border-box;
+        margin-top: 5px;
+        margin-right: 20px;
+        width: 100%;
+        font-size: large;
+        font-weight: bold;
+        color: aliceblue;
     }
     .contact-form button {
         background: linear-gradient(135deg, aqua, lavender);
         background-clip: border-box;
-        border: none;
-        border-radius: 20px;
-        font-size: 20px;
-        font-weight: bold;
-        padding: 10px;
-        margin: 20px auto;
         display: block;
+        margin: 20px auto;
+        padding: 10px;
+        font-size: larger;
+        font-weight: bolder;
+        width: 40%;
+        color: rgb(31, 13, 33);
+        border-radius: 20px;
+        border: none;
         cursor: pointer;
     }
     .faq {
         grid-column: span 3;
+        margin: 20px;
+        padding: 20px;
     }
     .faq h2 {
         text-align: center;
         font-size: 50px;
         margin: 10px;
     }
-    .faq> p {
+    .faq > p {
         text-align: center;
         font-size: 30px;
         margin: 20px;
         color: bisque;
     }
-    .accordion {
-        margin: 20px;
-        padding: 20px;
-    }
-    .accordion summary {
+    .accordion-content {
         border-bottom: 1px solid wheat;
         border-radius: 20px;
         margin: 10px;
         padding: 20px;
         font-size: 25px;
     }
-    .accordion-content p {
-        margin: 20px;
-        padding: 10px;
-        font-size: 25px;
-        color: rgb(232, 239, 174);
+    .faq-question {
+        cursor: pointer;
     }
-    html {
-        scroll-behavior: smooth;
+    .accordion-content p {
+        display: none;
+        font-size: 25px;
+        color: rgb(183, 184, 171);
+    }
+    .accordion-content.active p {
+        display: block;
     }
     footer {
         margin-top: auto;
@@ -263,45 +265,42 @@ body {
 }
 @media screen and (max-width: 768px) {
     body {
-        .blur1 {
-            width: 200px;
-            height: 200px;
-        } 
-        .blur2 {
-            width: 300px;
-            height: 300px;
-        }
-        .navbar {
-            display: flex;
-            flex-direction: column;
-        }
-        .theme {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-        }
+        .blur1 { width: 200px; height: 200px; }
+        .blur2 { width: 300px; height: 300px; }
+        .navbar { flex-direction: column; gap: 15px; padding: 30px 5%; }
+        ul { flex-wrap: wrap; justify-content: center; padding: 0; margin: 0; }
+        .theme { position: absolute; top: 20px; right: 20px; }
+        .contact-grid { grid-template-columns: 1fr; }
+        .contact-info { margin: 20px auto; padding: 20px 5%; }
+        .contact-info h2 { font-size: 36px; }
+        .contact-info p { font-size: 20px; overflow-wrap: anywhere; }
+        .contact-form { width: 90%; margin: 20px auto; padding: 30px; }
+        .faq { margin: 10px; padding: 10px; }
+        .faq { grid-column : 1/-1; }
+        .faq h2 { font-size: 36px; }
+        .faq > p { font-size: 22px; }
+        .accordion-content, .accordion-content p { font-size: 20px; }
     }
 }
 @media screen and (max-width: 440px) {
     body {
-        .navbar a {
-            font-size: 20px;
-        }
-        .contact-grid {
-            display: flex;
-            flex-direction: column;
-        }
+        .navbar a { font-size: 18px; }
+        .contact-info h2 { font-size: 28px; }
+        .contact-info p { font-size: 17px; }
+        .contact-form { width: 92%; padding: 20px; }
+        .contact-form h2 { font-size: 24px; }
+        .contact-form label { font-size: 17px; }
+        .contact-form input, .contact-form textarea { font-size: 16px; }
+        .contact-form button { width: 70%; }
+        .faq h2 { font-size: 28px; }
+        .faq > p { font-size: 18px; margin: 10px; }
+        .accordion-content { margin: 5px 0; padding: 12px; font-size: 17px; }
+        .accordion-content p { font-size: 16px; }
     }
 }
 @media screen and (max-width: 360px) {
     body {
-        .contact-form input,
-        .contact-form textarea {
-            width: 80%;
-        }
-        .navbar a {
-            font-size: 15px;
-        }
+        .navbar a { font-size: 16px; }
+        .contact-form button { width: 90%; }
     }
-    
 }

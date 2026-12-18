@@ -74,7 +74,7 @@ body {
                 width: 100%;
                 font-size: large;
                 font-weight: bold;
-                color: aliceblue
+                color: aliceblue;
             }
             input[type=password] {
                 background-color: rgb(21, 19, 30);
@@ -150,4 +150,25 @@ body {
             }
             }
         }
+}
+@media (max-width: 768px) {
+    body {
+        main { width: 100%; }
+        .blur1 { width: 200px; height: 200px; left: 0; top: 50px; }
+        .blur2 { width: 250px; height: 250px; right: 0; top: 400px; }
+        .head h1 { font-size: 44px; line-height: 1; }
+        .head h2 { font-size: 28px; }
+        .form { width: 90%; margin: 20px auto; padding: 30px; }
+    }
+}
+@media (max-width: 440px) {
+    body {
+        .head h1 { font-size: 36px; }
+        .head h2 { font-size: 22px; }
+        .form { width: 92%; padding: 20px; }
+        .form form label { font-size: 17px; }
+        .form form input[type=text],
+        .form form input[type=password] { font-size: 16px; }
+        .form form .btn { width: 80%; }
+    }
 }

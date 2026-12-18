@@ -61,7 +61,7 @@ body:has(.theme input:checked) {
             font-weight: bold;
             color: rgb(63, 109, 129);
         }
-        .accordion summary {
+        .accordion-content {
             border-bottom: 5px solid rgb(38, 15, 43);
             color: rgb(30, 65, 28);
             font-weight: bold;
@@ -113,7 +113,7 @@ body {
     }
     a {
         color: rgb(185, 178, 169);
-        font-size: 25px;
+        font-size: 150%;
         text-decoration: none;
     }
     a:hover {        
@@ -142,6 +142,7 @@ body {
             color: rgb(191, 192, 159);
             font-size: 20px;
             font-weight: bold;
+            cursor: pointer;
         }
     .head {
         text-align: center;
@@ -189,34 +190,37 @@ body {
     }
     .faq {
         grid-column: span 3;
+        margin: 20px;
+        padding: 20px;
     }
     .faq h2 {
         text-align: center;
         font-size: 50px;
         margin: 10px;
     }
-    .faq> p {
+    .faq > p {
         text-align: center;
-        font-size: 20px;
+        font-size: 30px;
         margin: 20px;
         color: bisque;
     }
-    .accordion {
-        margin: 20px;
-        padding: 20px;
-    }
-    .accordion summary {
+    .accordion-content {
         border-bottom: 1px solid wheat;
         border-radius: 20px;
         margin: 10px;
         padding: 20px;
         font-size: 25px;
     }
+    .faq-question {
+        cursor: pointer;
+    }
     .accordion-content p {
-        margin: 20px;
-        padding: 10px;
+        display: none;
         font-size: 25px;
-        color: rgb(232, 239, 174);
+        color: rgb(183, 184, 171);
+    }
+    .accordion-content.active p {
+        display: block;
     }
     footer {
         margin-top: auto;
@@ -233,59 +237,39 @@ body {
 }
 @media screen and (max-width: 768px) {
     body {
-        .blur1 {
-            width: 200px;
-            height: 200px;
-        } 
-        .blur2 {
-            width: 300px;
-            height: 300px;
-        }
-        .navbar {
-            display: flex;
-            flex-direction: column;
-        }
-        .theme {
-                position: absolute;
-                top: 20px;
-                right: 20px;
-        }
-        .cards {
-            display: flex;
-            flex-direction: column;
-        }
-        .card {
-            margin: 50px;
-            padding: 20px;
-        }
+        .blur1 { width: 200px; height: 200px; }
+        .blur2 { width: 300px; height: 300px; }
+        .navbar { flex-direction: column; gap: 15px; padding: 30px 5%; }
+        ul { flex-wrap: wrap; justify-content: center; padding: 0; margin: 0; }
+        .theme { position: absolute; top: 20px; right: 20px; }
+        .head h1 { font-size: 55px; line-height: 1.1; }
+        .cards { flex-direction: column; margin: 0; }
+        .card { width: 100%; margin: 15px 0; padding: 20px; }
+        .card h2 { font-size: 30px; }
+        .card p { font-size: 20px; }
+        .faq { margin: 10px; padding: 10px; }
+        .faq h2 { font-size: 36px; }
+        .faq > p { font-size: 22px; }
+        .accordion-content, .accordion-content p { font-size: 20px; }
     }
 }
 @media screen and (max-width: 440px) {
     body {
-        .navbar a {
-        font-size: 20px;
-        }
-        .head h1 {
-            text-align: center;
-        }
-        .head p {
-            text-align: center;
-        }
-        .gradient {
-        font-size: 70px;
-        }
+        .navbar a { font-size: 18px; }
+        .head h1, .gradient { font-size: 40px; }
+        .head p { margin: 10px; padding: 10px; font-size: 17px; }
+        .card h2 { font-size: 24px; }
+        .card p { font-size: 17px; }
+        .faq h2 { font-size: 28px; }
+        .faq > p { font-size: 18px; margin: 10px; }
+        .accordion-content { margin: 5px 0; padding: 12px; font-size: 17px; }
+        .accordion-content p { font-size: 16px; }
+        footer p { padding: 15px; font-size: 16px; }
     }
 }
 @media screen and (max-width: 360px) {
     body {
-        .navbar a {
-            font-size: 15px;
-        }
-        .head h1 {
-            font-size: 60px;
-        }
-        .gradient {
-            font-size: 60px;
-        }
+        .navbar a { font-size: 16px; }
+        .head h1, .gradient { font-size: 34px; }
     }
 }

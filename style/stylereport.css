@@ -32,7 +32,6 @@ body:has(.theme input:checked) {
             color: rgb(20, 16, 57);
         }
         .grid-container {
-            border: 5px solid rgb(83, 36, 92);
             border-radius: 40px;
             background-color: rgb(171, 200, 212);
         }
@@ -63,7 +62,7 @@ body:has(.theme input:checked) {
             font-weight: bold;
             color: rgb(63, 109, 129);
         }
-        .accordion summary {
+        .accordion-content {
             border-bottom: 5px solid rgb(38, 15, 43);
             color: rgb(30, 65, 28);
             font-weight: bold;
@@ -78,7 +77,7 @@ body {
     color: antiquewhite;
     min-height: 100vh;
     .blur1 {
-        position: absolute;
+        position: fixed;
         width: 500px;
         height: 500px;
         border-radius: 50%;
@@ -90,7 +89,7 @@ body {
         filter: blur(120px);
     } 
     .blur2 {
-        position: absolute;
+        position: fixed;
         width: 500px;
         height: 500px;
         border-radius: 50%;
@@ -115,7 +114,7 @@ body {
     }
     a {
         color: rgb(185, 178, 169);
-        font-size: 25px;
+        font-size: 150%;
         text-decoration: none;
     }
     a:hover {
@@ -145,6 +144,7 @@ body {
             color: rgb(191, 192, 159);
             font-size: 20px;
             font-weight: bold;
+            cursor: pointer;
     }
     .form h1 {
         text-align: center;
@@ -158,102 +158,87 @@ body {
         margin: 10px;
     }
     .grid-container {
-        border: 1px solid snow;
-        border-radius: 50px;
-        margin: 100px auto;
-        padding: 30px;
-        max-width: 60%;
-        max-height: 50%;
-        background-color: rgba(11, 11, 25, 0.25);
-        box-shadow: 0 0 30px rgba(0, 255, 255, 0.08);
-    }
-    .input {
-        margin: 10px;
-        padding: 10px;
+        border: 20px rgb(205, 221, 205);
+        border-radius: 30px;
+        display: block;
+        align-items: center;
+        margin: 50px auto;
+        padding: 50px;
+        box-sizing: border-box;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 1);
+        justify-content: center;
+        transform: translateY(-3px);
+        background-color: rgba(29, 23, 54, 0.8);
+        width: 1000px;
+        height: fit-content;
     }
     .input label {
-        font-size: 25px;
-        font-weight: bold;
-        color: rgb(234, 238, 174);
+        color: rgb(198, 199, 174);
+        font-size: 20px;
+        font-weight: bolder;
     }
-    .input input {
-        height: 50px;
-        background-color: rgba(11, 11, 25, 0.5);
-        border: 1px solid rgba(127, 255, 255, 0.3);
-        border-radius: 20px;
-        width: 90%;
-        color: antiquewhite;
-        padding: 20px;
-        font-size: 15px;
-    }
-    .input select {
-        height: 45px;
-        background-color: rgba(11, 11, 25, 0.5);
-        border: 1px solid rgba(127, 255, 255, 0.3);
-        border-radius: 20px;
-        width: 90%;
-        color: antiquewhite;
-        padding: 5px;
-        font-size: 15px;
-    }
+    .input input,
+    .input select,
     .input textarea {
-        background-color: rgba(11, 11, 25, 0.5);
-        width: 90%;
-        border-radius: 20px;
-        border: 1px solid rgba(127, 255, 255, 0.3);
-        color: antiquewhite;
-        font-size: 15px;
+        background-color: rgb(21, 19, 30);
         padding: 10px;
+        border: none rgb(211, 207, 249);
+        border-radius: 20px;
+        box-sizing: border-box;
+        margin-top: 5px;
+        margin-right: 20px;
+        width: 100%;
+        font-size: large;
+        font-weight: bold;
+        color: aliceblue;
     }
     button {
         background: linear-gradient(135deg, aqua, lavender);
         background-clip: border-box;
-        color: rgb(26, 25, 23);
-        border: none;
-        border-radius: 20px;
-        height: 50px;
-        padding: 10px;
-        font-size: 20px;
-        font-weight: bold;
-        margin: 20px auto;
         display: block;
+        margin: 20px auto;
+        padding: 10px;
+        font-size: larger;
+        font-weight: bolder;
+        width: 30%;
+        color: rgb(31, 13, 33);
+        border-radius: 20px;
+        border: none;
         cursor: pointer;
-        width: fit-content;
-        max-width: 100%;
     }
     .faq {
         grid-column: span 3;
+        margin: 20px;
+        padding: 20px;
     }
     .faq h2 {
         text-align: center;
         font-size: 50px;
         margin: 10px;
     }
-    .faq> p {
+    .faq > p {
         text-align: center;
         font-size: 30px;
         margin: 20px;
         color: bisque;
     }
-    .accordion {
-        margin: 20px;
-        padding: 20px;
-    }
-    .accordion summary {
+    .accordion-content {
         border-bottom: 1px solid wheat;
         border-radius: 20px;
         margin: 10px;
         padding: 20px;
         font-size: 25px;
     }
-    .accordion-content p {
-        margin: 20px;
-        padding: 10px;
-        font-size: 25px;
-        color: rgb(232, 239, 174);
+    .faq-question {
+        cursor: pointer;
     }
-    html {
-        scroll-behavior: smooth;
+    .accordion-content p {
+        display: none;
+        font-size: 25px;
+        color: rgb(183, 184, 171);
+    }
+    .accordion-content.active p {
+        display: block;
     }
     footer {
         margin-top: auto;
@@ -270,36 +255,40 @@ body {
 }
 @media (max-width: 768px) {
     body {
-        .blur1 {
-            width: 200px;
-            height: 200px;
-        }
-        .blur2 {
-            width: 300px;
-            height: 300px;
-        }
-        .navbar {
-            display: flex;
-            flex-direction: column;
-        }
-        .theme {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-        }
-}
+        .blur1 { width: 200px; height: 200px; }
+        .blur2 { width: 300px; height: 300px; }
+        .navbar { flex-direction: column; gap: 15px; padding: 30px 5%; }
+        ul { flex-wrap: wrap; justify-content: center; padding: 0; margin: 0; }
+        .login button { margin : 0 }
+        .theme { position: absolute; top: 20px; right: 20px; }
+        .form h1 { font-size: 38px; }
+        .form p { font-size: 20px; }
+        .grid-container { width: 90%; margin: 30px auto; padding: 30px; }
+        button { width: 50%; }
+        .faq { margin: 10px; padding: 10px; }
+        .faq h2 { font-size: 36px; }
+        .faq > p { font-size: 22px; }
+        .accordion-content, .accordion-content p { font-size: 20px; }
+    }
 }
 @media (max-width: 440px) {
     body {
-         .navbar a {
-            font-size: 20px;
-        }
+        .navbar a { font-size: 18px; }
+        .form h1 { font-size: 28px; }
+        .form p { font-size: 17px; }
+        .grid-container { width: 92%; padding: 20px; }
+        .input label { font-size: 17px; }
+        .input input, .input select, .input textarea { font-size: 16px; }
+        button { width: 70%; }
+        .faq h2 { font-size: 28px; }
+        .faq > p { font-size: 18px; margin: 10px; }
+        .accordion-content { margin: 5px 0; padding: 12px; font-size: 17px; }
+        .accordion-content p { font-size: 16px; }
     }
 }
 @media (max-width: 360px) {
     body {
-         .navbar a {
-            font-size: 15px;
-        }
+        .navbar a { font-size: 16px; }
+        button { width: 90%; }
     }
 }
